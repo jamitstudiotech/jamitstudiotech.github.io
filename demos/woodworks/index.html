@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cedar &amp; Grain Woodworks — Demo by JaM IT Studio</title>
+  <title>JaM Woodworks — Custom Woodworking Commissions (Klamath Falls, OR)</title>
   <style>
     :root {
       --cream: #faf6f0;
@@ -125,25 +125,25 @@
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>Live Portfolio Demo:</strong> Local Trade &amp; Custom Woodworking Website</span>
+    <span><strong>Custom Woodworking Commissions:</strong> Klamath Falls, OR · Large builds within 50 miles</span>
     <a href="../../index.html">← Back to JaM IT Studio</a>
   </div>
 
   <header>
     <div class="container nav">
-      <a href="#" class="logo">Cedar &amp; Grain Woodworks</a>
+      <a href="#" class="logo">JaM Woodworks</a>
       <nav class="nav-links">
-        <a href="#work">Custom Work</a>
+        <a href="#work">Custom Builds</a>
         <a href="#estimator">Estimate Calculator</a>
-        <a href="#estimator" class="btn btn-primary">Request a Quote</a>
+        <a href="#estimator" class="btn btn-primary">Request a Commission</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <h1>Heirloom-grade furniture &amp; built-ins, crafted locally.</h1>
-      <p>Custom dining tables, solid-wood gaming &amp; standing desks, and built-in shelving made from kiln-dried domestic hardwoods. Built to order in our local shop.</p>
+      <h1>Heirloom-grade furniture &amp; built-ins, crafted in Klamath Falls, OR.</h1>
+      <p>Custom dining tables, solid-wood gaming &amp; standing desks, built-in shelving, and shippable floating shelves made from kiln-dried hardwoods. Built to order.</p>
       <a href="#estimator" class="btn btn-primary" style="background:#9a5827;">Estimate Your Build</a>
       <div class="hero-badges">
         <span>✓ Solid Walnut, White Oak &amp; Maple</span>
@@ -155,8 +155,8 @@
 
   <section id="work">
     <div class="container">
-      <h2>Recent Shop Builds</h2>
-      <p class="sub">Filter by category to see examples of past custom commissions.</p>
+      <h2>Commission Styles &amp; Popular Builds</h2>
+      <p class="sub">Filter by category to explore custom build styles (representative concept photos—each piece is milled to your exact dimensions).</p>
 
       <div class="filters">
         <button class="filter-btn active" data-filter="all">All Builds</button>
@@ -238,7 +238,7 @@
           <div id="est-kicker" style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--walnut-soft);">Estimated Ballpark</div>
           <div class="estimate-amount" id="est-out">$850 – $1,060</div>
           <div class="estimate-note" id="est-note">Includes lumber, milling, joinery, and hand-rubbed finish.</div>
-          <a href="../../index.html#contact" id="est-cta" class="btn btn-primary" style="width:100%;">Want a Site Like This? Hire JaM IT Studio</a>
+          <a href="mailto:JaMITStudio.tech@gmail.com" id="est-cta" class="btn btn-primary" style="width:100%;">Request This Commission Quote</a>
         </div>
       </div>
     </div>
@@ -246,8 +246,8 @@
 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-      <div>Cedar &amp; Grain Woodworks (Sample Concept Site)</div>
-      <div>Designed &amp; built by <a href="../../index.html" style="color:#f5c08b;">JaM IT Studio</a></div>
+      <div>JaM Woodworks · Klamath Falls, OR (Large builds within 50 miles)</div>
+      <div>Part of <a href="../../index.html" style="color:#f5c08b;">JaM IT Studio</a></div>
     </div>
   </footer>
 
@@ -302,11 +302,21 @@
       const sizeFactor = 0.8 + (ft - 4) * 0.1;
       const low = Math.round((base * mult * sizeFactor) / 10) * 10;
       const high = Math.round((low * 1.22) / 10) * 10;
-      estOut.textContent = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+      const rangeText = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+      estOut.textContent = rangeText;
       estNote.textContent = isOutside
         ? "Small shippable item — shipping calculated at final quote."
         : "Includes lumber, milling, joinery, hand-rubbed finish & local delivery within 50 miles of Klamath Falls, OR.";
-      estCta.textContent = "Want a Site Like This? Hire JaM IT Studio";
+
+      const pieceLabel = selectedOpt.textContent;
+      const woodLabel = wood.options[wood.selectedIndex].textContent;
+      const locLabel = locationSel.options[locationSel.selectedIndex].textContent;
+      const subject = encodeURIComponent(`[Woodworking Commission] ${pieceLabel}`);
+      const body = encodeURIComponent(
+        `Hi JaM Woodworks,\n\nI'd like to request a quote for a custom build:\n- Location: ${locLabel}\n- Project: ${pieceLabel}\n- Wood Species: ${woodLabel}\n- Size: ${ft} ft\n- Ballpark Estimate Shown: ${rangeText}\n\nAdditional details / dimensions:\n`
+      );
+      estCta.href = `mailto:JaMITStudio.tech@gmail.com?subject=${subject}&body=${body}`;
+      estCta.textContent = "Request This Commission Quote";
       estCta.classList.remove("disabled");
       estCta.removeAttribute("aria-disabled");
     }
