@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Business IT — Demo by JaM IT Studio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --border: #e2e8f0;
+      --green: #059669;
+      --amber: #d97706;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+    }
+    .demo-bar {
+      background: #0b0f17; color: #cbd5e1; font-size: 0.84rem; padding: 0.55rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.25rem; }
+    header { background: var(--white); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--blue); }
+    .btn {
+      display: inline-block; padding: 0.68rem 1.2rem; border-radius: 8px;
+      font-weight: 600; text-decoration: none; font-size: 0.92rem; border: none; cursor: pointer;
+    }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .hero { padding: 4rem 0 3rem; background: var(--white); border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; margin: 0 0 0.85rem; max-width: 22ch; }
+    .hero p { color: var(--muted); max-width: 60ch; margin: 0 0 1.5rem; }
+    section { padding: 3rem 0; }
+    h2 { font-size: 1.7rem; margin: 0 0 0.4rem; }
+    .sub { color: var(--muted); margin: 0 0 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .checker {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.75rem; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; align-items: center;
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { margin-top: 0.25rem; transform: scale(1.15); accent-color: var(--blue); }
+    .score-box {
+      background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 1.5rem; text-align: center;
+    }
+    .score-num { font-size: 2.4rem; font-weight: 800; color: var(--blue); line-height: 1.1; }
+    .score-status { font-weight: 700; margin: 0.4rem 0 0.75rem; }
+    footer { background: var(--white); border-top: 1px solid var(--border); padding: 1.75rem 0; color: var(--muted); font-size: 0.86rem; text-align: center; }
+    @media (max-width: 800px) {
+      .grid-3, .checker { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Live Portfolio Demo:</strong> Small Business IT &amp; DNS/Email Services</span>
+    <a href="../../index.html">← Back to JaM IT Studio</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Northstar <span>IT</span></a>
+      <a href="#health-check" class="btn btn-blue">Free Email Health Check</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Reliable DNS, email &amp; workstation IT for small teams.</h1>
+      <p>Keep your business emails out of spam folders, secure your domain records, and get fast remote troubleshooting without hiring a full-time IT department.</p>
+      <a href="#health-check" class="btn btn-blue">Run 30-Second Domain Check</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Core Business IT Packages</h2>
+      <p class="sub">Clear flat-rate work with documentation handed back to you on completion.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Domain &amp; Email Setup</h3>
+          <p>Custom @yourdomain.com email on Google Workspace or Microsoft 365, complete with MX, SPF, DKIM, and DMARC records.</p>
+        </div>
+        <div class="card">
+          <h3>Cloudflare DNS &amp; SSL</h3>
+          <p>Fast DNS routing, forced HTTPS, domain redirects, and clean registrar handoff with zero downtime.</p>
+        </div>
+        <div class="card">
+          <h3>Workstation Tune-Up</h3>
+          <p>Remote Windows cleanup, automated cloud backup verification, password manager setup, and Wi-Fi troubleshooting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="health-check" style="padding-top:1rem;">
+    <div class="container">
+      <h2>Interactive Domain &amp; Email Readiness Checklist</h2>
+      <p class="sub">Check off what your business currently has in place to see your deliverability &amp; security score.</p>
+
+      <div class="checker">
+        <div>
+          <label class="check-item">
+            <input type="checkbox" class="hc" checked />
+            <span><strong>Custom Domain Email</strong> — Using you@yourbusiness.com instead of a generic @gmail.com address.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="hc" />
+            <span><strong>SPF &amp; DKIM Records</strong> — Authorized mail servers verified so invoices don't land in client spam folders.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="hc" />
+            <span><strong>DMARC Policy Active</strong> — Protects your domain from spoofing and impersonation attacks.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="hc" checked />
+            <span><strong>HTTPS / SSL Enabled</strong> — Website loads securely with no browser "Not Secure" warning.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="hc" />
+            <span><strong>Automated Workstation Backups</strong> — Key files backed up automatically to cloud or external storage.</span>
+          </label>
+        </div>
+
+        <div class="score-box">
+          <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">IT Readiness Score</div>
+          <div class="score-num" id="score-num">40%</div>
+          <div class="score-status" id="score-status" style="color:var(--amber);">At Risk of Spam / Downtime</div>
+          <p id="score-tip" style="font-size:0.86rem;color:var(--muted);margin:0 0 1rem;">Missing SPF/DKIM/DMARC is the #1 reason small business emails get flagged as spam.</p>
+          <a href="../../index.html#contact" class="btn btn-blue" style="width:100%;">Fix This With JaM IT Studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Northstar Business IT (Sample Concept) · Built by <a href="../../index.html" style="color:#2563eb;">JaM IT Studio</a>
+  </footer>
+
+  <script>
+    const boxes = document.querySelectorAll(".hc");
+    const numEl = document.getElementById("score-num");
+    const statusEl = document.getElementById("score-status");
+    const tipEl = document.getElementById("score-tip");
+
+    function updateScore() {
+      const checked = Array.from(boxes).filter((b) => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      numEl.textContent = `${pct}%`;
+      if (pct === 100) {
+        statusEl.textContent = "Solid Baseline";
+        statusEl.style.color = "#059669";
+        tipEl.textContent = "Your core domain, email, and backup basics are covered.";
+      } else if (pct >= 60) {
+        statusEl.textContent = "Almost There";
+        statusEl.style.color = "#2563eb";
+        tipEl.textContent = "A quick 1-hour DNS/IT cleanup can close the remaining gaps.";
+      } else {
+        statusEl.textContent = "Needs Attention";
+        statusEl.style.color = "#d97706";
+        tipEl.textContent = "Missing DNS authentication or backups puts client emails and data at risk.";
+      }
+    }
+
+    boxes.forEach((b) => b.addEventListener("change", updateScore));
+    updateScore();
+  </script>
+</body>
+</html>

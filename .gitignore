@@ -1,0 +1,6 @@
+# Keep private pitch kit local (do not publish to GitHub Pages)
+PITCH-KIT.md
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
