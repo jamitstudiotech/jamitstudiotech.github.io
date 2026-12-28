@@ -55,8 +55,9 @@
     .btn-primary:hover { background: #1c3327; }
     .btn-outline { background: transparent; border: 1px solid var(--walnut); color: var(--walnut); }
     .hero {
-      padding: 4.5rem 0 3.5rem;
-      background: linear-gradient(120deg, rgba(43, 29, 20, 0.92), rgba(36, 64, 50, 0.85));
+      padding: 5rem 0 4rem;
+      background: linear-gradient(110deg, rgba(32, 20, 13, 0.86) 0%, rgba(36, 64, 50, 0.58) 100%),
+                  url("../../assets/wood-hero.jpg") center/cover no-repeat;
       color: #faf6f0;
     }
     .hero h1 {
@@ -81,8 +82,10 @@
       display: flex; flex-direction: column;
     }
     .swatch {
-      height: 140px; padding: 1rem; display: flex; align-items: flex-end;
+      height: 205px; padding: 1rem; display: flex; align-items: flex-end;
       color: #fff; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase;
+      background-size: cover; background-position: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
     .card-body { padding: 1.2rem; }
     .card-body h3 { margin: 0 0 0.35rem; font-family: Georgia, serif; font-size: 1.15rem; }
@@ -152,7 +155,7 @@
 
       <div class="grid-3" id="gallery">
         <article class="card" data-cat="desks">
-          <div class="swatch" style="background:linear-gradient(135deg,#3b2314,#6b4226);">Black Walnut · 72"</div>
+          <div class="swatch" style="background-image:linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(20,12,8,0.78) 100%), url('../../assets/wood-desk.jpg');">Black Walnut · 72"</div>
           <div class="card-body">
             <h3>Executive &amp; Gaming Standing Desk</h3>
             <p>Solid 1.5" American black walnut top with routed cable management tray and matte Rubio Monocoat finish.</p>
@@ -160,7 +163,7 @@
           </div>
         </article>
         <article class="card" data-cat="tables">
-          <div class="swatch" style="background:linear-gradient(135deg,#7c5836,#b88c5a);">White Oak · 84"</div>
+          <div class="swatch" style="background-image:linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(20,12,8,0.78) 100%), url('../../assets/wood-table.jpg');">White Oak · 84"</div>
           <div class="card-body">
             <h3>Trestle Farmhouse Dining Table</h3>
             <p>Seats 8 comfortably. Traditional mortise-and-tenon joinery built from sustainably harvested white oak.</p>
@@ -168,7 +171,7 @@
           </div>
         </article>
         <article class="card" data-cat="builtins">
-          <div class="swatch" style="background:linear-gradient(135deg,#244032,#3d6350);">Painted Maple · Custom</div>
+          <div class="swatch" style="background-image:linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(20,12,8,0.78) 100%), url('../../assets/wood-mudroom.jpg');">Painted Maple · Custom</div>
           <div class="card-body">
             <h3>Mudroom Locker &amp; Bench Built-In</h3>
             <p>Floor-to-ceiling storage cubbies with solid white oak bench seat and soft-close shoe drawers.</p>

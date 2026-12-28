@@ -37,8 +37,10 @@
       font-weight: 600; text-decoration: none; font-size: 0.92rem; border: none; cursor: pointer;
     }
     .btn-blue { background: var(--blue); color: #fff; }
-    .hero { padding: 4rem 0 3rem; background: var(--white); border-bottom: 1px solid var(--border); }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; margin: 0 0 0.85rem; max-width: 22ch; }
+    .hero { padding: 3.5rem 0 3rem; background: var(--white); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
+    .hero-photo { width: 100%; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); display: block; object-fit: cover; aspect-ratio: 16 / 10; }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0 0.85rem; max-width: 22ch; }
     .hero p { color: var(--muted); max-width: 60ch; margin: 0 0 1.5rem; }
     section { padding: 3rem 0; }
     h2 { font-size: 1.7rem; margin: 0 0 0.4rem; }
@@ -65,7 +67,7 @@
     .score-status { font-weight: 700; margin: 0.4rem 0 0.75rem; }
     footer { background: var(--white); border-top: 1px solid var(--border); padding: 1.75rem 0; color: var(--muted); font-size: 0.86rem; text-align: center; }
     @media (max-width: 800px) {
-      .grid-3, .checker { grid-template-columns: 1fr; }
+      .grid-3, .checker, .hero-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -83,10 +85,13 @@
   </header>
 
   <section class="hero">
-    <div class="container">
-      <h1>Reliable DNS, email &amp; workstation IT for small teams.</h1>
-      <p>Keep your business emails out of spam folders, secure your domain records, and get fast remote troubleshooting without hiring a full-time IT department.</p>
-      <a href="#health-check" class="btn btn-blue">Run 30-Second Domain Check</a>
+    <div class="container hero-grid">
+      <div>
+        <h1>Reliable DNS, email &amp; workstation IT for small teams.</h1>
+        <p>Keep your business emails out of spam folders, secure your domain records, and get fast remote troubleshooting without hiring a full-time IT department.</p>
+        <a href="#health-check" class="btn btn-blue">Run 30-Second Domain Check</a>
+      </div>
+      <img class="hero-photo" src="../../assets/it-hero.jpg" alt="Modern small-business IT workstation and structured network setup" />
     </div>
   </section>
 

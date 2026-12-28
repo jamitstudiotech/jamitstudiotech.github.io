@@ -352,25 +352,27 @@ section {
 }
 
 .demo-preview {
-  height: 165px;
+  height: 190px;
   padding: 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
   position: relative;
+  background-size: cover;
+  background-position: center;
 }
 
 .demo-wood {
-  background: linear-gradient(135deg, #2d1e14, #5c3a21);
+  background-image: linear-gradient(180deg, rgba(18, 12, 8, 0.25), rgba(18, 12, 8, 0.82)), url("../assets/wood-hero.jpg");
 }
 
 .demo-gaming {
-  background: linear-gradient(135deg, #131129, #2b1448 60%, #0e3a5c);
+  background-image: linear-gradient(180deg, rgba(9, 8, 20, 0.28), rgba(9, 8, 20, 0.84)), url("../assets/gaming-hero.jpg");
 }
 
 .demo-it {
-  background: linear-gradient(135deg, #0f2942, #1d4ed8);
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.32), rgba(15, 23, 42, 0.84)), url("../assets/it-hero.jpg");
 }
 
 .demo-badge {
