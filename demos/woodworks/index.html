@@ -46,7 +46,8 @@
     }
     .logo { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--walnut); text-decoration: none; }
     .nav-links { display: flex; gap: 1.25rem; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--walnut-soft); font-weight: 500; font-size: 0.92rem; }
+    .nav-links a:not(.btn) { text-decoration: none; color: var(--walnut-soft); font-weight: 500; font-size: 0.92rem; }
+    .nav-links a.btn-primary { color: #ffffff; }
     .btn {
       display: inline-block; padding: 0.7rem 1.25rem; border-radius: 8px;
       font-weight: 600; text-decoration: none; border: none; cursor: pointer; font-size: 0.94rem;
