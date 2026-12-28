@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JaM Woodworks — Custom Woodworking Commissions (Klamath Falls, OR)</title>
+  <title>JaM Woodworks, LLC — Custom Woodworking Commissions (Klamath Falls, OR)</title>
   <style>
     :root {
       --cream: #faf6f0;
@@ -132,7 +132,7 @@
 
   <header>
     <div class="container nav">
-      <a href="#" class="logo">JaM Woodworks</a>
+      <a href="#" class="logo">JaM Woodworks, LLC</a>
       <nav class="nav-links">
         <a href="#work">Custom Builds</a>
         <a href="#estimator">Estimate Calculator</a>
@@ -247,7 +247,7 @@
 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-      <div>JaM Woodworks · Klamath Falls, OR (Large builds within 50 miles)</div>
+      <div>© <span id="year">2026</span> JaM Woodworks, LLC · Klamath Falls, OR (Large builds within 50 miles)</div>
       <div>Part of <a href="../../index.html" style="color:#f5c08b;">JaM IT Studio</a></div>
     </div>
   </footer>
@@ -314,7 +314,7 @@
       const locLabel = locationSel.options[locationSel.selectedIndex].textContent;
       const subject = encodeURIComponent(`[Woodworking Commission] ${pieceLabel}`);
       const body = encodeURIComponent(
-        `Hi JaM Woodworks,\n\nI'd like to request a quote for a custom build:\n- Location: ${locLabel}\n- Project: ${pieceLabel}\n- Wood Species: ${woodLabel}\n- Size: ${ft} ft\n- Ballpark Estimate Shown: ${rangeText}\n\nAdditional details / dimensions:\n`
+        `Hi JaM Woodworks, LLC,\n\nI'd like to request a quote for a custom build:\n- Location: ${locLabel}\n- Project: ${pieceLabel}\n- Wood Species: ${woodLabel}\n- Size: ${ft} ft\n- Ballpark Estimate Shown: ${rangeText}\n\nAdditional details / dimensions:\n`
       );
       estCta.href = `mailto:JaMITStudio.tech@gmail.com?subject=${subject}&body=${body}`;
       estCta.textContent = "Request This Commission Quote";
