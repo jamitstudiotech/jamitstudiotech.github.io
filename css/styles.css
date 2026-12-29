@@ -345,6 +345,99 @@ section {
   font-size: 0.92rem;
 }
 
+/* Website-as-a-Service (WaaS) */
+.waas-card {
+  position: relative;
+  padding: 1.65rem;
+}
+
+.waas-featured {
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--bg-card) 38%);
+  box-shadow: 0 14px 36px rgba(56, 189, 248, 0.12);
+}
+
+.waas-pill {
+  position: absolute;
+  top: -12px;
+  left: 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #08101c;
+}
+
+.waas-head p {
+  margin-bottom: 1rem;
+  min-height: 2.8em;
+}
+
+.waas-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.waas-price {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.waas-per {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.waas-setup {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0.45rem 0 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.waas-setup span {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.waas-card .feature-list {
+  margin: 0 0 1.4rem;
+}
+
+.waas-cta {
+  margin-top: auto;
+  width: 100%;
+}
+
+.waas-terms {
+  margin-top: 1.35rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.waas-terms strong {
+  color: var(--text);
+}
+
 /* Demo Cards */
 .demo-card {
   padding: 0;

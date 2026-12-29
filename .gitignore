@@ -1,5 +1,11 @@
-# Keep private pitch kit local (do not publish to GitHub Pages)
+# Keep private pitch kit, business playbooks, templates, clients & starter kit local
+# (Do not publish internal ops files to the public GitHub Pages site)
 PITCH-KIT.md
+AGENTS.md
+business/
+templates/
+clients/
+starter-template/
 
 # OS / editor clutter
 .DS_Store

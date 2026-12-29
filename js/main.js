@@ -77,6 +77,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Pre-select service when clicking a WaaS tier CTA
+  const serviceSelect = document.getElementById("q-service");
+  document.querySelectorAll("[data-select-service]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!serviceSelect) return;
+      const targetVal = link.getAttribute("data-select-service");
+      if (targetVal) serviceSelect.value = targetVal;
+    });
+  });
+
   // Dynamic footer year
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
