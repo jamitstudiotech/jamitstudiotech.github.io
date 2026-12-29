@@ -443,10 +443,10 @@ section {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem 1.25rem;
+  align-items: start;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -647,7 +647,7 @@ section {
 }
 
 @media (max-width: 860px) {
-  .grid-3, .grid-2, .contact-grid {
+  .grid-3, .grid-2, .contact-grid, .waas-terms {
     grid-template-columns: 1fr;
   }
   .nav-links a:not(.btn) {
