@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cascade Home Comfort — Interactive WaaS Demo by JaM IT Studio</title>
+  <link rel="icon" type="image/png" href="../../assets/jam-icon.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0284c7;
+      --brand-dark: #0369a1;
+      --brand-soft: #e0f2fe;
+      --accent: #f59e0b;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .demo-bar {
+      background: #0b0f17;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .promo-banner {
+      display: none;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      color: #fff;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .promo-banner.active { display: block; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Header & Multi-page Nav */
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand), #38bdf8);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+    .page-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+    .tab-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-color: #bae6fd;
+    }
+    .tab-btn.portal-tab {
+      background: #0f172a;
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .tab-btn.portal-tab:hover { background: #1e293b; color: #7dd3fc; }
+    .tab-btn.portal-tab.active {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #08101c;
+      border-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-outline { background: var(--paper); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand-dark); }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-sm { padding: 0.48rem 0.88rem; font-size: 0.84rem; }
+
+    /* Views */
+    .page-view { display: none; padding-bottom: 3rem; }
+    .page-view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      padding: 3.75rem 0 3.25rem;
+      background: linear-gradient(110deg, rgba(15, 23, 42, 0.84) 0%, rgba(3, 105, 161, 0.58) 100%),
+                  url("../../assets/waas-hero.jpg") center/cover no-repeat;
+      color: #fff;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.12;
+      margin: 0 0 0.9rem;
+      max-width: 19ch;
+      letter-spacing: -0.025em;
+    }
+    .hero p { max-width: 56ch; color: #e2e8f0; margin: 0 0 1.6rem; font-size: 1.04rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    section { padding: 3rem 0; }
+    h2 { font-size: 1.75rem; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 1.6rem; max-width: 62ch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+    .card p { margin: 0 0 0.85rem; color: var(--muted); font-size: 0.92rem; }
+    .price-pill {
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-top: auto;
+    }
+    .stars { color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    /* Booking Form */
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .booking-confirm {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .booking-confirm.show { display: block; }
+
+    /* WaaS Client Portal View */
+    .portal-wrap {
+      background: #0b0f17;
+      color: #f1f5f9;
+      padding: 2.5rem 0 3.5rem;
+      min-height: 75vh;
+    }
+    .portal-card {
+      background: #151e2e;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+    }
+    .portal-card h3 { margin: 0 0 0.45rem; color: #fff; }
+    .portal-muted { color: #94a3b8; font-size: 0.9rem; margin: 0 0 1rem; }
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .health-tile {
+      background: #111827;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .health-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+    .health-val { font-size: 1.35rem; font-weight: 800; color: #34d399; margin-top: 0.2rem; }
+    .tier-switch { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .tier-pill {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #111827;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tier-pill.active {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #08101c;
+      border-color: transparent;
+    }
+    .meter-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 0.6rem 0 0.45rem;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.25s ease;
+    }
+    .edit-actions { display: grid; gap: 0.65rem; }
+    .edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .edit-row strong { display: block; font-size: 0.9rem; color: #f8fafc; }
+    .edit-row span { font-size: 0.8rem; color: #94a3b8; }
+    .portal-toast {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .portal-toast.show { display: block; }
+
+    footer {
+      background: var(--paper);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    @media (max-width: 840px) {
+      .grid-3, .grid-2, .health-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Live WaaS Demo:</strong> Multi-Page SMB Website + Client Portal Experience</span>
+    <a href="../../index.html#waas">← Back to JaM IT Studio WaaS Plans</a>
+  </div>
+
+  <!-- Live promo banner toggled from the WaaS Client Portal -->
+  <div class="promo-banner" id="live-promo">
+    ★ Seasonal Offer: $49 Fall Heating Tune-Up — Book Online This Week &amp; Save 15% ★
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo" data-go-page="home">
+        <span class="logo-mark">CH</span>
+        <span>Cascade Home Comfort</span>
+      </a>
+      <nav class="page-tabs" aria-label="Demo site pages">
+        <button type="button" class="tab-btn active" data-page="home">Home</button>
+        <button type="button" class="tab-btn" data-page="services">Services</button>
+        <button type="button" class="tab-btn" data-page="reviews">About &amp; Reviews</button>
+        <button type="button" class="tab-btn" data-page="book">Book / Quote</button>
+        <button type="button" class="tab-btn portal-tab" data-page="portal">★ WaaS Client Portal</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE 1: HOME -->
+  <div class="page-view active" id="view-home">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">Licensed &amp; Insured · Same-Day Local Service</span>
+        <h1 id="live-headline">Fast, reliable heating &amp; cooling for local homeowners.</h1>
+        <p id="live-sub">Upfront flat-rate pricing, background-checked technicians, and 24/7 emergency repairs—without pushy sales scripts.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-go-page="book">Book a Service Visit</button>
+          <button type="button" class="btn btn-dark" data-go-page="portal">Try the WaaS Client Portal →</button>
+        </div>
+        <div class="trust-strip">
+          <span>★ <strong>4.9 / 5</strong> from 180+ Local Reviews</span>
+          <span>✓ <strong>Same-Day</strong> Emergency Dispatch</span>
+          <span>✓ <strong>100%</strong> Upfront Written Quotes</span>
+          <span id="live-phone">📞 <strong>(555) 234-8910</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Core Home Comfort Services</h2>
+        <p class="sub">Every WaaS site includes dedicated service sections, conversion-focused CTAs, and clean local SEO structure.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Heating &amp; Furnace Repair</h3>
+            <p>Fast diagnostics, heat-exchanger safety checks, and seasonal tune-ups to keep winter bills low.</p>
+            <span class="price-pill">Diagnostic from $79</span>
+          </article>
+          <article class="card">
+            <h3>AC &amp; Heat Pump Installs</h3>
+            <p>High-efficiency cooling and dual-fuel heat pump upgrades sized accurately for your home.</p>
+            <span class="price-pill">Free On-Site Estimate</span>
+          </article>
+          <article class="card">
+            <h3>Smart Thermostats &amp; Air Quality</h3>
+            <p>Clean smart-thermostat setup, whole-home filtration, and duct airflow balancing.</p>
+            <span class="price-pill">Installed from $149</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 2: SERVICES -->
+  <div class="page-view" id="view-services">
+    <section>
+      <div class="container">
+        <h2>Full Services &amp; Transparent Pricing</h2>
+        <p class="sub">A dedicated Services page gives Google clear local keywords to rank—and answers customer pricing questions before they call.</p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>24/7 Emergency HVAC Repair</h3>
+            <p>No heat at midnight or AC down in July? Our stocked service vans fix most issues on the first visit.</p>
+            <span class="price-pill">Flat-Rate Upfront Approval</span>
+          </article>
+          <article class="card">
+            <h3>Annual Maintenance Membership</h3>
+            <p>Two seasonal tune-ups per year, priority dispatch, and 15% off replacement parts.</p>
+            <span class="price-pill">$19/mo or $199/yr</span>
+          </article>
+          <article class="card">
+            <h3>Ductless Mini-Split Systems</h3>
+            <p>Whisper-quiet zoned comfort for garages, workshops, home offices, and additions.</p>
+            <span class="price-pill">Financing Available</span>
+          </article>
+          <article class="card">
+            <h3>Commercial Light HVAC</h3>
+            <p>Preventive maintenance and rooftop unit servicing for local offices, cafes, and retail shops.</p>
+            <span class="price-pill">Custom Service Plans</span>
+          </article>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button type="button" class="btn btn-primary" data-go-page="book">Schedule an Estimate →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 3: ABOUT & REVIEWS -->
+  <div class="page-view" id="view-reviews">
+    <section>
+      <div class="container">
+        <h2>Local Reputation &amp; Verified Reviews</h2>
+        <p class="sub">Social proof built right into your WaaS site turns hesitant visitors into booked calls.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <h3>"Fixed our furnace in 45 minutes."</h3>
+            <p>Showed up on time, explained the exact sensor issue, and didn't try to upsell a whole new unit. Easily our go-to crew now.</p>
+            <span style="font-size:0.82rem;color:var(--muted);margin-top:auto;">— Hannah M., Local Homeowner</span>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <h3>"Cleanest install I've ever seen."</h3>
+            <p>They installed a new heat pump and smart thermostat in one afternoon, left the utility room spotless, and walked us through the app.</p>
+            <span style="font-size:0.82rem;color:var(--muted);margin-top:auto;">— David R., Business Owner</span>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <h3>"Booking online was effortless."</h3>
+            <p>Requested a seasonal tune-up from my phone, got a confirmation text in minutes, and paid the exact flat rate quoted.</p>
+            <span style="font-size:0.82rem;color:var(--muted);margin-top:auto;">— Sarah T., Verified Customer</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 4: BOOK / QUOTE -->
+  <div class="page-view" id="view-book">
+    <section>
+      <div class="container">
+        <h2>Request Service or a Free Estimate</h2>
+        <p class="sub">Every WaaS site includes mobile-friendly lead capture forms routed directly to your inbox (plus optional Cal.com / CRM sync).</p>
+        <div class="grid-2">
+          <div class="card">
+            <form id="demo-book-form">
+              <div class="form-group">
+                <label for="b-name">Your Name</label>
+                <input id="b-name" type="text" placeholder="Jordan Taylor" required />
+              </div>
+              <div class="form-group">
+                <label for="b-service">Service Needed</label>
+                <select id="b-service">
+                  <option>Heating / Furnace Repair</option>
+                  <option>AC / Heat Pump Estimate</option>
+                  <option>Seasonal Tune-Up</option>
+                  <option>Smart Thermostat Install</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="b-notes">Preferred Day / Details</label>
+                <textarea id="b-notes" rows="3" placeholder="Tell us what's going on..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Service Request</button>
+              <div class="booking-confirm" id="book-confirm">
+                ✓ Request captured! On a live WaaS site, this instantly emails/texts the business owner with spam protection enabled.
+              </div>
+            </form>
+          </div>
+          <div class="card" style="background:var(--brand-soft);border-color:#bae6fd;">
+            <h3>Want This Built for Your Business?</h3>
+            <p>With <strong>JaM IT Studio WaaS</strong>, you get a complete 5–15 page site like this—design, copywriting, hosting, SSL, daily backups, and <strong>2–8 hrs/mo</strong> of ongoing edits—starting at <strong>$85/month</strong>.</p>
+            <a href="../../index.html#waas" class="btn btn-primary" style="margin-top:auto;">View JaM IT Studio WaaS Plans →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 5: INTERACTIVE WAAS CLIENT PORTAL -->
+  <div class="page-view" id="view-portal">
+    <div class="portal-wrap">
+      <div class="container">
+        <div style="margin-bottom:1.5rem;">
+          <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.1em;color:#38bdf8;font-weight:700;">Behind the Scenes · WaaS Client Experience</div>
+          <h2 style="color:#fff;margin-top:0.25rem;">See what’s included every month with WaaS</h2>
+          <p class="portal-muted">Test live monthly edits below—watch them update the demo website in real time, and preview how each WaaS tier’s included edit hours work.</p>
+        </div>
+
+        <div class="health-grid">
+          <div class="health-tile">
+            <div class="health-label">Site Uptime (30d)</div>
+            <div class="health-val">99.98%</div>
+          </div>
+          <div class="health-tile">
+            <div class="health-label">SSL &amp; Security</div>
+            <div class="health-val">Active ✓</div>
+          </div>
+          <div class="health-tile">
+            <div class="health-label">Last Auto-Backup</div>
+            <div class="health-val" style="color:#38bdf8;">Today · 3:00 AM</div>
+          </div>
+          <div class="health-tile">
+            <div class="health-label">Mobile Speed Score</div>
+            <div class="health-val">98 / 100</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="portal-card">
+            <h3>1. Try Live Monthly Edits (Real-Time)</h3>
+            <p class="portal-muted">Click any request below to simulate emailing JaM IT Studio—then switch back to the <strong>Home</strong> tab to see your live site updated.</p>
+            <div class="edit-actions">
+              <div class="edit-row">
+                <div>
+                  <strong>Toggle Seasonal Promo Banner</strong>
+                  <span>Adds a $49 Fall Tune-Up banner across all pages (0.25 hr)</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-promo">Turn On</button>
+              </div>
+              <div class="edit-row">
+                <div>
+                  <strong>Swap Hero Headline for Winter Rush</strong>
+                  <span>Updates homepage H1 for emergency winter heating (0.25 hr)</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-swap-headline">Apply Edit</button>
+              </div>
+              <div class="edit-row">
+                <div>
+                  <strong>Update Business Phone Number</strong>
+                  <span>Swaps click-to-call number in trust bar (0.25 hr)</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-swap-phone">Apply Edit</button>
+              </div>
+            </div>
+            <div class="portal-toast" id="portal-toast"></div>
+          </div>
+
+          <div class="portal-card">
+            <h3>2. Monthly Included Edit Hours</h3>
+            <p class="portal-muted">Switch tiers to see how much monthly update capacity is included in your plan:</p>
+            <div class="tier-switch">
+              <button type="button" class="tier-pill" data-hours="2" data-tier="Essential ($85/mo)">Essential · 2 hrs/mo</button>
+              <button type="button" class="tier-pill active" data-hours="4" data-tier="Growth ($145/mo)">Growth · 4 hrs/mo</button>
+              <button type="button" class="tier-pill" data-hours="8" data-tier="Partner ($255/mo)">Partner · 8 hrs/mo</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:#cbd5e1;">
+              <span id="tier-label"><strong>Growth ($145/mo)</strong></span>
+              <span id="hours-label">0.5 / 4.0 hrs used</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meter-fill" style="width:12.5%;"></div>
+            </div>
+            <p class="portal-muted" style="font-size:0.82rem;margin-top:0.65rem;">
+              Every edit you trigger on the left logs 0.25 hr here. No surprise hourly bills for text swaps, promos, photos, or seasonal updates.
+            </p>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1.1rem;">
+              <button type="button" class="btn btn-outline btn-sm" data-go-page="home">View Live Home Page</button>
+              <a href="../../index.html#waas" class="btn btn-primary btn-sm">Start Your WaaS Plan →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>Cascade Home Comfort (Interactive WaaS Concept) · Powered by <a href="../../index.html#waas" style="color:var(--brand-dark);font-weight:600;text-decoration:none;">JaM IT Studio</a></div>
+      <div>Hosting, SSL, Backups &amp; Monthly Edits Included</div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-btn");
+    const views = document.querySelectorAll(".page-view");
+
+    function showPage(name) {
+      tabs.forEach((t) => t.classList.toggle("active", t.dataset.page === name));
+      views.forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => showPage(t.dataset.page)));
+    document.querySelectorAll("[data-go-page]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showPage(el.dataset.goPage);
+      });
+    });
+
+    // Demo booking form
+    const bookForm = document.getElementById("demo-book-form");
+    const bookConfirm = document.getElementById("book-confirm");
+    if (bookForm) {
+      bookForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        bookConfirm.classList.add("show");
+      });
+    }
+
+    // WaaS Client Portal simulator
+    let usedHours = 0.5;
+    let maxHours = 4;
+    let activeTierName = "Growth ($145/mo)";
+    let promoOn = false;
+    let headlineSwapped = false;
+    let phoneSwapped = false;
+
+    const meterFill = document.getElementById("meter-fill");
+    const hoursLabel = document.getElementById("hours-label");
+    const tierLabel = document.getElementById("tier-label");
+    const portalToast = document.getElementById("portal-toast");
+
+    function updateMeter() {
+      const pct = Math.min(100, (usedHours / maxHours) * 100);
+      meterFill.style.width = `${pct}%`;
+      tierLabel.innerHTML = `<strong>${activeTierName}</strong>`;
+      hoursLabel.textContent = `${usedHours.toFixed(2)} / ${maxHours.toFixed(1)} hrs used`;
+    }
+
+    function flashPortal(msg) {
+      portalToast.textContent = msg;
+      portalToast.classList.add("show");
+    }
+
+    document.querySelectorAll(".tier-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".tier-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        maxHours = Number(pill.dataset.hours);
+        activeTierName = pill.dataset.tier;
+        updateMeter();
+      });
+    });
+
+    document.getElementById("btn-toggle-promo").addEventListener("click", (e) => {
+      promoOn = !promoOn;
+      document.getElementById("live-promo").classList.toggle("active", promoOn);
+      e.target.textContent = promoOn ? "Turn Off" : "Turn On";
+      usedHours += 0.25;
+      updateMeter();
+      flashPortal(promoOn
+        ? "✓ Seasonal promo banner is now LIVE across the top of the demo site!"
+        : "✓ Seasonal promo banner removed from the live demo site.");
+    });
+
+    document.getElementById("btn-swap-headline").addEventListener("click", (e) => {
+      headlineSwapped = !headlineSwapped;
+      document.getElementById("live-headline").textContent = headlineSwapped
+        ? "24/7 emergency winter heating repair—fast local dispatch."
+        : "Fast, reliable heating & cooling for local homeowners.";
+      e.target.textContent = headlineSwapped ? "Revert" : "Apply Edit";
+      usedHours += 0.25;
+      updateMeter();
+      flashPortal("✓ Homepage headline updated! Click 'View Live Home Page' to see the change.");
+    });
+
+    document.getElementById("btn-swap-phone").addEventListener("click", (e) => {
+      phoneSwapped = !phoneSwapped;
+      document.getElementById("live-phone").innerHTML = phoneSwapped
+        ? "📞 <strong>(541) 555-0199 (24/7 Dispatch)</strong>"
+        : "📞 <strong>(555) 234-8910</strong>";
+      e.target.textContent = phoneSwapped ? "Revert" : "Apply Edit";
+      usedHours += 0.25;
+      updateMeter();
+      flashPortal("✓ Business phone number updated in the live hero trust bar!");
+    });
+
+    updateMeter();
+  </script>
+</body>
+</html>
