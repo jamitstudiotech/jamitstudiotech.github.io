@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaaS Client Service Agreement — JaM IT Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../assets/jam-icon.png" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --paper: #111827;
+      --card: #151e2e;
+      --border: rgba(148, 163, 184, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; display: block; }
+    .wm-jam { color: #fff; font-weight: 800; }
+    .wm-it { color: var(--accent); font-weight: 800; }
+    .wm-studio { color: var(--muted); font-weight: 500; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+
+    h1 { margin: 0 0 0.45rem; font-size: clamp(1.65rem, 3.5vw, 2.25rem); letter-spacing: -0.02em; }
+    .intro { color: var(--muted); margin: 0 0 1.75rem; font-size: 0.96rem; }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+    .section-card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .step-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .sub-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 1.15rem; }
+
+    /* Plan cards */
+    .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.1rem; }
+    .plan-opt {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+      position: relative;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      width: 100%;
+    }
+    .plan-opt:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-1px); }
+    .plan-opt.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.12), var(--paper) 60%);
+    }
+    .plan-opt .p-name { font-weight: 800; font-size: 1rem; margin-bottom: 0.25rem; }
+    .plan-opt .p-price { font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .plan-opt .p-price span { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+    .plan-opt .p-setup { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin: 0.25rem 0 0.55rem; }
+    .plan-opt .p-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .pop-tag {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101c;
+    }
+
+    /* Billing toggle */
+    .billing-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+    .bill-opt {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .bill-opt input { accent-color: var(--accent); transform: scale(1.15); }
+    .bill-opt.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+
+    .summary-strip {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+    .summary-strip strong { color: #fff; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+    .field input {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.93rem;
+    }
+    .field input:focus { outline: none; border-color: var(--accent); }
+
+    /* Terms */
+    .terms-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .terms-box h3 { margin: 1rem 0 0.3rem; font-size: 0.95rem; color: #fff; }
+    .terms-box h3:first-child { margin-top: 0; }
+    .terms-box ul { margin: 0.25rem 0 0.6rem; padding-left: 1.2rem; }
+    .terms-box li { margin-bottom: 0.35rem; }
+
+    /* Signature */
+    .sig-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .sig-tab {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sig-tab.active { background: rgba(56, 189, 248, 0.14); border-color: var(--accent); color: #fff; }
+    .sig-pad-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 2px dashed #94a3b8;
+      position: relative;
+      overflow: hidden;
+    }
+    canvas#sig-canvas {
+      display: block;
+      width: 100%;
+      height: 150px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .sig-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      font-size: 0.75rem;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .sig-clear {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .typed-sig-preview {
+      margin-top: 0.75rem;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      font-family: "Brush Script MT", "Segoe Script", Georgia, cursive;
+      font-size: 2rem;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 1.1rem 0 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .consent-row input { margin-top: 0.25rem; transform: scale(1.2); accent-color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101c;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* Signed confirmation */
+    .receipt-box {
+      display: none;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .receipt-box.show { display: block; }
+    .receipt-box h2 { color: var(--success); margin: 0 0 0.5rem; }
+    .receipt-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.87rem;
+    }
+    .receipt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* Print / Save as PDF clean formal contract */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .back-link, .sig-tabs, .sig-clear, .sig-hint, .receipt-actions, #submit-btn, .error-msg { display: none !important; }
+      .section-card, .terms-box, .plan-opt, .bill-opt, .summary-strip, .receipt-box, .receipt-meta {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .wm-jam, h1, h2, h3, strong, .p-price { color: #0f172a !important; }
+      .sub-note, .intro, .p-desc, .terms-box { color: #334155 !important; }
+      .field input { background: #ffffff !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+    }
+
+    @media (max-width: 760px) {
+      .plan-grid, .form-grid, .receipt-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="../index.html" class="brand">
+        <img src="../assets/jam-icon.png" alt="JaM IT Studio logo" />
+        <span><span class="wm-jam">JaM</span> <span class="wm-it">IT</span> <span class="wm-studio">Studio</span></span>
+      </a>
+      <a href="../index.html#waas" class="back-link">← Back to JaM IT Studio</a>
+    </div>
+
+    <h1>Website-as-a-Service (WaaS) Client Agreement</h1>
+    <p class="intro">
+      Provider: <strong>JaM IT Studio</strong> · <code>JaMITStudio.tech@gmail.com</code> · <code>(541) 363-7686</code>. Select your plan, review the terms, and sign electronically below.
+    </p>
+
+    <form id="agreement-form" novalidate>
+      <!-- STEP 1: PLAN -->
+      <div class="section-card">
+        <h2><span class="step-badge">1</span> Select Your WaaS Plan &amp; Billing</h2>
+        <p class="sub-note">Choose your monthly subscription tier and whether you'd like monthly billing or annual prepay (which waives the one-time setup fee).</p>
+
+        <div class="plan-grid">
+          <button type="button" class="plan-opt" data-plan="essential">
+            <div class="p-name">Essential WaaS</div>
+            <div class="p-price">$85 <span>/month</span></div>
+            <div class="p-setup">$175 one-time setup</div>
+            <div class="p-desc">Up to 5 pages, custom design + copy, hosting/SSL/backups, basic SEO, <strong>2 hrs/mo</strong> edits.</div>
+          </button>
+
+          <button type="button" class="plan-opt selected" data-plan="growth">
+            <span class="pop-tag">Most Popular</span>
+            <div class="p-name">Growth WaaS</div>
+            <div class="p-price">$145 <span>/month</span></div>
+            <div class="p-setup">$295 one-time setup</div>
+            <div class="p-desc">Up to 10 pages, booking/CRM, local SEO + analytics, priority support, <strong>4 hrs/mo</strong> edits.</div>
+          </button>
+
+          <button type="button" class="plan-opt" data-plan="partner">
+            <div class="p-name">Partner WaaS</div>
+            <div class="p-price">$255 <span>/month</span></div>
+            <div class="p-setup">$450 one-time setup</div>
+            <div class="p-desc">Up to 15 pages or light e-comm, ongoing SEO/content, annual refresh, <strong>8 hrs/mo</strong> edits.</div>
+          </button>
+        </div>
+
+        <div class="billing-row">
+          <label class="bill-opt selected" id="bill-monthly-label">
+            <input type="radio" name="billing" value="monthly" checked />
+            <span><strong>Monthly Auto-Pay</strong> — Setup fee due at kickoff, then monthly</span>
+          </label>
+          <label class="bill-opt" id="bill-annual-label">
+            <input type="radio" name="billing" value="annual" />
+            <span><strong>Annual Prepay</strong> — 12 months upfront <em>(Setup fee waived!)</em></span>
+          </label>
+        </div>
+
+        <div class="summary-strip" id="plan-summary">
+          <div>Selected: <strong id="sum-plan">Growth WaaS</strong> (<span id="sum-billing">Monthly Auto-Pay</span>)</div>
+          <div>Due at Kickoff: <strong id="sum-due">$295</strong> · Ongoing: <strong id="sum-ongoing">$145/mo</strong></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: CLIENT INFO -->
+      <div class="section-card">
+        <h2><span class="step-badge">2</span> Client &amp; Business Information</h2>
+        <p class="sub-note">Enter the authorized signer and business details for this agreement.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-name">Full Name *</label>
+            <input id="c-name" type="text" placeholder="Alex Rivera" required />
+          </div>
+          <div class="field">
+            <label for="c-business">Business Name *</label>
+            <input id="c-business" type="text" placeholder="Rivera Plumbing LLC" required />
+          </div>
+          <div class="field">
+            <label for="c-title">Role / Title</label>
+            <input id="c-title" type="text" placeholder="Owner" />
+          </div>
+          <div class="field">
+            <label for="c-email">Email Address *</label>
+            <input id="c-email" type="email" placeholder="alex@riveraplumbing.com" required />
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone Number *</label>
+            <input id="c-phone" type="tel" placeholder="(541) 555-0142" required />
+          </div>
+          <div class="field">
+            <label for="c-domain">Website Domain (or "Need New Domain")</label>
+            <input id="c-domain" type="text" placeholder="riveraplumbing.com" />
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: TERMS -->
+      <div class="section-card">
+        <h2><span class="step-badge">3</span> Service Agreement Terms</h2>
+        <p class="sub-note">Plain-English summary of scope, billing, ownership, and clean-exit terms.</p>
+        <div class="terms-box">
+          <h3>1. Turnkey Delivery &amp; Monthly Edits</h3>
+          <ul>
+            <li>JaM IT Studio designs, writes/polishes initial copy, launches, hosts, monitors uptime/SSL, and maintains automated backups for the Client's website.</li>
+            <li>Included monthly edit hours (<strong>2 / 4 / 8 hrs/mo</strong> by plan) cover routine updates: text swaps, new photos, hours/pricing changes, promo banners, team bios, and minor layout tweaks.</li>
+            <li>Unused monthly edit hours do <strong>not</strong> roll over. Major redesigns, extra pages beyond plan limits, or third-party paid apps/licenses are quoted separately or handled via tier upgrade.</li>
+          </ul>
+
+          <h3>2. Minimum Term, Billing &amp; Cancellation</h3>
+          <ul>
+            <li><strong>12-Month Minimum Term:</strong> Covers upfront design, copywriting, and launch work. After 12 months, the plan continues month-to-month and may be canceled anytime with <strong>30 days' written notice</strong> via email.</li>
+            <li><strong>Billing Start:</strong> Monthly auto-billing begins on site launch (or 14 days post-kickoff if client content/approvals delay launch). Annual prepay waives the one-time setup fee.</li>
+            <li>If canceled before completing 12 months, the remaining balance of the 12-month minimum term (or an agreed buyout) becomes due.</li>
+          </ul>
+
+          <h3>3. Ownership &amp; Clean Exit / Buyout</h3>
+          <ul>
+            <li><strong>Client Always Owns:</strong> Client retains <strong>100% ownership</strong> of their domain name, logo, client-provided photos/copy, and all customer/lead data.</li>
+            <li><strong>Website License:</strong> While subscribed, Client receives an exclusive license to use the custom website, code, and managed hosting.</li>
+            <li><strong>Clean Exit:</strong> After 12 months, Client may buy out the static site code/files for a flat fee (<strong>$750</strong> Essential / <strong>$1,200</strong> Growth / <strong>$1,800</strong> Partner), or receive a <strong>complimentary export</strong> after <strong>24 consecutive paid months</strong>.</li>
+          </ul>
+
+          <h3>4. Client Responsibilities &amp; Liability</h3>
+          <ul>
+            <li>Client agrees to provide timely feedback/approvals and confirms rights to any client-supplied logos or photos.</li>
+            <li>JaM IT Studio is not liable for third-party registrar/DNS/processor outages or indirect damages. Total liability shall not exceed fees paid in the preceding 3 months.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- STEP 4: ELECTRONIC SIGNATURE -->
+      <div class="section-card">
+        <h2><span class="step-badge">4</span> Electronic Signature</h2>
+        <p class="sub-note">Draw your signature with a mouse/finger or switch to Type Signature.</p>
+
+        <div class="sig-tabs">
+          <button type="button" class="sig-tab active" data-sig-mode="draw">Draw Signature</button>
+          <button type="button" class="sig-tab" data-sig-mode="type">Type Signature</button>
+        </div>
+
+        <div id="sig-draw-box">
+          <div class="sig-pad-wrap">
+            <canvas id="sig-canvas" width="820" height="150"></canvas>
+            <span class="sig-hint">Sign above with mouse or finger</span>
+            <button type="button" class="sig-clear" id="sig-clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <div id="sig-type-box" style="display:none;">
+          <div class="field">
+            <label for="sig-typed-input">Type Your Full Legal Name</label>
+            <input id="sig-typed-input" type="text" placeholder="Alex Rivera" />
+          </div>
+          <div class="typed-sig-preview" id="sig-typed-preview">Alex Rivera</div>
+        </div>
+
+        <label class="consent-row">
+          <input id="esign-consent" type="checkbox" required />
+          <span>
+            I agree to sign this agreement electronically under the <strong>U.S. ESIGN Act</strong>, confirm I am authorized to bind the business listed above, and accept the selected JaM IT Studio WaaS plan and terms.
+          </span>
+        </label>
+
+        <div class="error-msg" id="form-error"></div>
+        <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;">Complete &amp; Sign Electronic Agreement</button>
+      </div>
+    </form>
+
+    <!-- SIGNED RECEIPT -->
+    <div class="receipt-box" id="receipt-box">
+      <h2>✓ Agreement Electronically Signed</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">
+        Save your signed PDF copy below and click <strong>Send Signed Confirmation</strong> so JaM IT Studio can send your kickoff invoice and get started.
+      </p>
+      <div class="receipt-meta" id="receipt-meta"></div>
+      <div class="receipt-actions">
+        <button type="button" class="btn btn-primary" id="btn-print-pdf">Download / Print Signed PDF</button>
+        <a href="#" class="btn btn-secondary" id="btn-email-signed">Send Signed Confirmation to JaM IT Studio</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script>
+    const PLANS = {
+      essential: { name: "Essential WaaS", monthly: 85, setup: 175, annual: 1020, edits: "2 hrs/mo" },
+      growth:    { name: "Growth WaaS",    monthly: 145, setup: 295, annual: 1740, edits: "4 hrs/mo" },
+      partner:   { name: "Partner WaaS",   monthly: 255, setup: 450, annual: 3060, edits: "8 hrs/mo" }
+    };
+
+    let selectedPlan = "growth";
+    let billingMode = "monthly";
+    let sigMode = "draw";
+    let hasDrawn = false;
+
+    // Allow pre-selecting plan via URL (?plan=essential | growth | partner)
+    const params = new URLSearchParams(window.location.search);
+    const urlPlan = (params.get("plan") || "").toLowerCase();
+    if (PLANS[urlPlan]) selectedPlan = urlPlan;
+
+    const planBtns = document.querySelectorAll(".plan-opt");
+    const billInputs = document.querySelectorAll("input[name='billing']");
+    const sumPlan = document.getElementById("sum-plan");
+    const sumBilling = document.getElementById("sum-billing");
+    const sumDue = document.getElementById("sum-due");
+    const sumOngoing = document.getElementById("sum-ongoing");
+
+    function updateSummary() {
+      const p = PLANS[selectedPlan];
+      planBtns.forEach((b) => b.classList.toggle("selected", b.dataset.plan === selectedPlan));
+      document.getElementById("bill-monthly-label").classList.toggle("selected", billingMode === "monthly");
+      document.getElementById("bill-annual-label").classList.toggle("selected", billingMode === "annual");
+
+      sumPlan.textContent = `${p.name} (${p.edits} edits)`;
+      if (billingMode === "annual") {
+        sumBilling.textContent = "Annual Prepay — Setup Waived";
+        sumDue.textContent = `$${p.annual.toLocaleString()}`;
+        sumOngoing.textContent = `$${p.monthly}/mo after 12 mos`;
+      } else {
+        sumBilling.textContent = "Monthly Auto-Pay";
+        sumDue.textContent = `$${p.setup} setup`;
+        sumOngoing.textContent = `$${p.monthly}/mo (12-mo min)`;
+      }
+    }
+
+    planBtns.forEach((btn) => btn.addEventListener("click", () => {
+      selectedPlan = btn.dataset.plan;
+      updateSummary();
+    }));
+
+    billInputs.forEach((inp) => inp.addEventListener("change", () => {
+      billingMode = inp.value;
+      updateSummary();
+    }));
+
+    // Signature mode tabs
+    const sigTabs = document.querySelectorAll(".sig-tab");
+    const drawBox = document.getElementById("sig-draw-box");
+    const typeBox = document.getElementById("sig-type-box");
+    const typedInput = document.getElementById("sig-typed-input");
+    const typedPreview = document.getElementById("sig-typed-preview");
+
+    sigTabs.forEach((tab) => tab.addEventListener("click", () => {
+      sigMode = tab.dataset.sigMode;
+      sigTabs.forEach((t) => t.classList.toggle("active", t.dataset.sigMode === sigMode));
+      drawBox.style.display = sigMode === "draw" ? "block" : "none";
+      typeBox.style.display = sigMode === "type" ? "block" : "none";
+      if (sigMode === "type" && !typedInput.value) {
+        const nm = document.getElementById("c-name").value.trim();
+        if (nm) { typedInput.value = nm; typedPreview.textContent = nm; }
+      }
+    }));
+
+    typedInput.addEventListener("input", () => {
+      typedPreview.textContent = typedInput.value.trim() || "Your Signature";
+    });
+
+    // HTML5 Signature Canvas (mouse + touch)
+    const canvas = document.getElementById("sig-canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    let drawing = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      hasDrawn = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    canvas.addEventListener("touchend", endDraw);
+
+    document.getElementById("sig-clear-btn").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasDrawn = false;
+    });
+
+    // Form submit
+    const form = document.getElementById("agreement-form");
+    const errEl = document.getElementById("form-error");
+    const receiptBox = document.getElementById("receipt-box");
+    const receiptMeta = document.getElementById("receipt-meta");
+    const emailSignedBtn = document.getElementById("btn-email-signed");
+
+    function showError(msg) {
+      errEl.textContent = msg;
+      errEl.classList.add("show");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errEl.classList.remove("show");
+
+      const name = document.getElementById("c-name").value.trim();
+      const business = document.getElementById("c-business").value.trim();
+      const title = document.getElementById("c-title").value.trim() || "Authorized Signer";
+      const email = document.getElementById("c-email").value.trim();
+      const phone = document.getElementById("c-phone").value.trim();
+      const domain = document.getElementById("c-domain").value.trim() || "To be registered";
+      const consent = document.getElementById("esign-consent").checked;
+
+      if (!name || !business || !email || !phone) {
+        return showError("Please fill in your Full Name, Business Name, Email, and Phone Number.");
+      }
+      if (sigMode === "draw" && !hasDrawn) {
+        return showError("Please draw your signature in the signature box (or switch to Type Signature).");
+      }
+      if (sigMode === "type" && !typedInput.value.trim()) {
+        return showError("Please type your full legal name to sign.");
+      }
+      if (!consent) {
+        return showError("Please check the U.S. ESIGN Act electronic consent box before signing.");
+      }
+
+      const p = PLANS[selectedPlan];
+      const now = new Date();
+      const refId = `JAM-WAAS-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+      const signedAt = now.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+      const sigDisplay = sigMode === "type" ? `Typed: ${typedInput.value.trim()}` : "Hand-drawn electronic signature captured";
+      const billingSummary = billingMode === "annual"
+        ? `Annual Prepay ($${p.annual.toLocaleString()} upfront — setup fee waived)`
+        : `Monthly Auto-Pay ($${p.setup} setup + $${p.monthly}/mo, 12-mo minimum)`;
+
+      receiptMeta.innerHTML = `
+        <div><strong>Reference ID:</strong> ${refId}</div>
+        <div><strong>Signed Timestamp:</strong> ${signedAt}</div>
+        <div><strong>Client:</strong> ${name} (${title})</div>
+        <div><strong>Business:</strong> ${business}</div>
+        <div><strong>Plan:</strong> ${p.name} (${p.edits} edits)</div>
+        <div><strong>Billing:</strong> ${billingSummary}</div>
+        <div><strong>Domain:</strong> ${domain}</div>
+        <div><strong>Signature:</strong> ${sigDisplay}</div>
+      `;
+
+      const studioEmail = (window.JAM_CONFIG && window.JAM_CONFIG.email) || "JaMITStudio.tech@gmail.com";
+      const subject = encodeURIComponent(`[Signed WaaS Agreement] ${business} — ${p.name} (${refId})`);
+      const body = encodeURIComponent(
+        `Hi JaM IT Studio,\n\nI have electronically signed the Website-as-a-Service (WaaS) Client Agreement.\n\n` +
+        `Reference ID: ${refId}\n` +
+        `Signed Timestamp: ${signedAt}\n` +
+        `Authorized Signer: ${name} (${title})\n` +
+        `Business: ${business}\n` +
+        `Email: ${email}\n` +
+        `Phone: ${phone}\n` +
+        `Domain: ${domain}\n` +
+        `Selected Plan: ${p.name} (${p.edits} edits)\n` +
+        `Billing Option: ${billingSummary}\n` +
+        `ESIGN Consent: Accepted\n` +
+        `Signature: ${sigDisplay}\n\n` +
+        `Please send over the kickoff payment link so we can get started!\n`
+      );
+      emailSignedBtn.href = `mailto:${studioEmail}?subject=${subject}&body=${body}`;
+
+      receiptBox.classList.add("show");
+      receiptBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
+
+    updateSummary();
+  </script>
+</body>
+</html>
