@@ -9,8 +9,8 @@ window.JAM_CONFIG = {
   email: "JaMITStudio.tech@gmail.com",
   discordHandle: "md_jamitstudio",
   discordInvite: "https://discord.gg/rZDRRBxtd",
-  phoneDisplay: "",               // Add your Google Voice number here later (e.g. "(555) 123-4567")
-  phoneHref: "",                  // Add +1 and 10 digits here later (e.g. "+15551234567")
+  phoneDisplay: "(541) 363-7686",
+  phoneHref: "+15413637686",
   availabilityText: "Available now for quick-turnaround projects",
   locationText: "Remote Worldwide · US-Based"
 };
