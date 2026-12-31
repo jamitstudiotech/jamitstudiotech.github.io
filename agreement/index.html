@@ -511,12 +511,13 @@
     <div class="receipt-box" id="receipt-box">
       <h2>✓ Agreement Electronically Signed</h2>
       <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">
-        Save your signed PDF copy below and click <strong>Send Signed Confirmation</strong> so JaM IT Studio can send your kickoff invoice and get started.
+        Your agreement is recorded below. Click <strong>Proceed to Kickoff Payment</strong> to complete checkout via Stripe, and save your signed PDF copy for your records.
       </p>
       <div class="receipt-meta" id="receipt-meta"></div>
       <div class="receipt-actions">
-        <button type="button" class="btn btn-primary" id="btn-print-pdf">Download / Print Signed PDF</button>
-        <a href="#" class="btn btn-secondary" id="btn-email-signed">Send Signed Confirmation to JaM IT Studio</a>
+        <a href="#" class="btn btn-primary" id="btn-stripe-pay" target="_blank" rel="noopener noreferrer" style="display:none;">Proceed to Kickoff Payment (Stripe) →</a>
+        <button type="button" class="btn btn-secondary" id="btn-print-pdf">Download / Print Signed PDF</button>
+        <a href="#" class="btn btn-secondary" id="btn-email-signed">Email Signed Copy to JaM IT Studio</a>
       </div>
     </div>
   </div>
@@ -718,6 +719,21 @@
         `Please send over the kickoff payment link so we can get started!\n`
       );
       emailSignedBtn.href = `mailto:${studioEmail}?subject=${subject}&body=${body}`;
+
+      // Wire dynamic Stripe Payment Link with prefilled email + agreement reference ID
+      const stripeBtn = document.getElementById("btn-stripe-pay");
+      const stripeMap = (window.JAM_CONFIG && window.JAM_CONFIG.stripeLinks) || {};
+      const stripeUrl = billingMode === "annual"
+        ? (stripeMap[`${selectedPlan}Annual`] || "")
+        : (stripeMap[selectedPlan] || "");
+      if (stripeBtn && stripeUrl) {
+        const sep = stripeUrl.includes("?") ? "&" : "?";
+        stripeBtn.href = `${stripeUrl}${sep}prefilled_email=${encodeURIComponent(email)}&client_reference_id=${encodeURIComponent(refId)}`;
+        stripeBtn.textContent = `Proceed to Kickoff Payment (${p.name}) →`;
+        stripeBtn.style.display = "inline-flex";
+      } else if (stripeBtn) {
+        stripeBtn.style.display = "none";
+      }
 
       receiptBox.classList.add("show");
       receiptBox.scrollIntoView({ behavior: "smooth", block: "center" });
