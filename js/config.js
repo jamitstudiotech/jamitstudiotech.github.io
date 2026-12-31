@@ -13,10 +13,14 @@ window.JAM_CONFIG = {
   phoneHref: "+15413637686",
   availabilityText: "Available now for quick-turnaround projects",
   locationText: "Remote Worldwide · US-Based",
-  // Stripe Payment Links (currently Test Mode — swap to Live buy.stripe.com links before taking real payments)
+  // Live Stripe Payment Links
   stripeLinks: {
-    essential: "https://buy.stripe.com/test_aFa6oGdmtdfI1IPbyZfEk00",
-    growth: "https://buy.stripe.com/test_eVq7sK0zH4JcfzF7iJfEk01",
-    partner: "https://buy.stripe.com/test_aFa28qbelb7A0EL8mNfEk02"
+    essential: "https://buy.stripe.com/7sY28t9Yj7SP5BZ6gX87K00",
+    essentialAnnual: "https://buy.stripe.com/14A7sN9Yj5KH4xVeNt87K01",
+    growth: "https://buy.stripe.com/fZuaEZ7Qbehd9Sfaxd87K02",
+    growthAnnual: "https://buy.stripe.com/7sY8wR3zVc958Ob7l187K03",
+    partner: "https://buy.stripe.com/00wdRb0nJ1ur0hF6gX87K04",
+    partnerAnnual: "https://buy.stripe.com/9B600l0nJa0Xc0n48P87K05",
+    basicCare: "https://buy.stripe.com/8x200leez0qnd4reNt87K06"
   }
 };

@@ -87,6 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Populate Stripe Payment Links from config
+  if (cfg.stripeLinks) {
+    document.querySelectorAll("[data-stripe-key]").forEach((el) => {
+      const key = el.getAttribute("data-stripe-key");
+      if (cfg.stripeLinks[key]) el.setAttribute("href", cfg.stripeLinks[key]);
+    });
+  }
+
   // Dynamic footer year
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

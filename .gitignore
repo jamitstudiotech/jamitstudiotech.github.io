@@ -6,6 +6,7 @@ business/
 templates/
 clients/
 starter-template/
+scripts/
 
 # OS / editor clutter
 .DS_Store
